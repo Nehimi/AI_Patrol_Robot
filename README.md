@@ -28,43 +28,43 @@ A four-wheel dump truck robot styled after a **Sinotruk** vehicle. It combines l
 
 ```mermaid
 flowchart TD
-    subgraph Inputs & Interfaces
-        CAM[ESP32-CAM Stream\nhttp://ESP32_IP:81/stream]
-        MIC[Computer Microphone]
-        WEB[Browser Dashboard / Phone]
+    subgraph S1["Inputs and Interfaces"]
+        CAM["ESP32-CAM Video Stream"]
+        MIC["Computer Microphone"]
+        WEB["Browser Dashboard / Phone"]
     end
 
-    subgraph Host Computer (Python Application)
-        YOLO[OpenCV + YOLOv8\nObject Recognition]
-        VOICE[SpeechRecognition\nVoice Command Processor]
-        FLASK[Flask Web Server\nPort 5000]
-        STATE[Central System Logic & Watchdog]
+    subgraph S2["Host Computer - Python Application"]
+        YOLO["OpenCV + YOLOv8 Object Recognition"]
+        VOICE["SpeechRecognition Voice Processor"]
+        FLASK["Flask Web Server - Port 5000"]
+        STATE["Central System Logic and Watchdog"]
     end
 
-    subgraph Robot Hardware
-        ARDUINO[Arduino Uno Controller]
-        MOTORS[4x DC Gearmotors + H-Bridge]
-        SERVO1[Servo 1: Ultrasonic Scan]
-        SERVO2[Servo 2: Syringe Bucket Lift]
-        LCD[16x2 LCD Display]
-        HCSR04[HC-SR04 Ultrasonic Sensor]
+    subgraph S3["Robot Hardware"]
+        ARDUINO["Arduino Uno Controller"]
+        MOTORS["4x DC Gearmotors + H-Bridge"]
+        SERVO1["Servo 1 - Ultrasonic Scan"]
+        SERVO2["Servo 2 - Syringe Bucket Lift"]
+        LCD["16x2 LCD Display"]
+        HCSR04["HC-SR04 Ultrasonic Sensor"]
     end
 
-    CAM -->|MJPEG Feed| YOLO
-    MIC -->|Audio Stream| VOICE
-    WEB -->|HTTP Requests| FLASK
-    
+    CAM -->|"MJPEG Feed"| YOLO
+    MIC -->|"Audio Stream"| VOICE
+    WEB -->|"HTTP Requests"| FLASK
+
     YOLO --> STATE
     VOICE --> STATE
     FLASK --> STATE
 
-    STATE -->|USB Serial @ 115200 Baud| ARDUINO
+    STATE -->|"USB Serial @ 115200 Baud"| ARDUINO
     ARDUINO --> MOTORS
     ARDUINO --> SERVO1
     ARDUINO --> SERVO2
     ARDUINO --> LCD
     HCSR04 --> ARDUINO
-    ARDUINO -->|Telemetry JSON| STATE
+    ARDUINO -->|"Telemetry JSON"| STATE
 ```
 
 ---
