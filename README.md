@@ -69,16 +69,54 @@ flowchart TD
 
 ---
 
-## 🛠 Hardware Wiring Overview
+## 🛠 Complete Arduino Uno Pin Mapping
 
-| Component | Arduino Pin | Purpose |
-| :--- | :--- | :--- |
-| **Motor Driver (ENA / ENB)** | `D5` (PWM), `D6` (PWM) | Left & Right Motor Pair Speed Control |
-| **Motor Driver (IN1–IN4)** | `D7`, `D8`, `D4`, `D2` | Left & Right Motor Direction Controls |
-| **Servo 1** | `D9` | Ultrasonic Sensor Panning |
-| **Servo 2** | `D3` | Syringe Linkage Bucket Elevation |
-| **HC-SR04 Ultrasonic** | `D10` (Trig), `D11` (Echo) | Distance Measurement |
-| **16x2 LCD Display** | `A0` (RS), `A1` (EN), `A2`–`D13` (D4–D7) | Local Robot Status & Telemetry |
+### 1. Arduino Master Pin Allocation Table
+
+| Arduino Pin | Connected Component | Function / Signal | Type / Notes |
+| :---: | :--- | :--- | :--- |
+| **`D2`** | Motor Driver (Channel B) | IN4 (Right motors direction) | Digital Output |
+| **`D3`** | Servo Motor 2 | Bucket Syringe Linkage Signal | PWM Servo Output |
+| **`D4`** | Motor Driver (Channel B) | IN3 (Right motors direction) | Digital Output |
+| **`D5`** | Motor Driver (Channel A) | ENA / Enable A (Left motors speed) | PWM Speed Output |
+| **`D6`** | Motor Driver (Channel B) | ENB / Enable B (Right motors speed) | PWM Speed Output |
+| **`D7`** | Motor Driver (Channel A) | IN1 (Left motors direction) | Digital Output |
+| **`D8`** | Motor Driver (Channel A) | IN2 (Left motors direction) | Digital Output |
+| **`D9`** | Servo Motor 1 | Ultrasonic Scan Panning Signal | PWM Servo Output |
+| **`D10`** | HC-SR04 Ultrasonic | TRIG (Trigger pulse output) | Digital Output |
+| **`D11`** | HC-SR04 Ultrasonic | ECHO (Echo pulse input) | Digital Input |
+| **`D12`** | 16x2 LCD Display | Data Pin D6 | Digital Output |
+| **`D13`** | 16x2 LCD Display | Data Pin D7 | Digital Output |
+| **`A0`** | 16x2 LCD Display | RS (Register Select) | Digital Output |
+| **`A1`** | 16x2 LCD Display | Enable (E) | Digital Output |
+| **`A2`** | 16x2 LCD Display | Data Pin D4 | Digital Output |
+| **`A3`** | 16x2 LCD Display | Data Pin D5 | Digital Output |
+| **`USB`** | Computer | Serial Communication | 115200 Baud |
+
+---
+
+### 2. L293D H-Bridge IC Pin Map (Bare IC Configuration)
+
+| L293D IC Pin | Signal Label | Proposed Connection |
+| :---: | :--- | :--- |
+| **1 (1,2EN)** | Channel A Enable | Arduino **`D5`** (PWM) |
+| **2 (1A)** | Channel A Input 1 | Arduino **`D7`** |
+| **3 (1Y)** | Channel A Output 1 | Left Motor Pair Terminal 1 |
+| **4, 5** | Common Ground | Common GND |
+| **6 (2Y)** | Channel A Output 2 | Left Motor Pair Terminal 2 |
+| **7 (2A)** | Channel A Input 2 | Arduino **`D8`** |
+| **8 (VCC2)** | Motor Power | External Motor Positive Supply |
+| **9 (3,4EN)** | Channel B Enable | Arduino **`D6`** (PWM) |
+| **10 (3A)** | Channel B Input 3 | Arduino **`D4`** |
+| **11 (3Y)** | Channel B Output 3 | Right Motor Pair Terminal 1 |
+| **12, 13** | Common Ground | Common GND |
+| **14 (4Y)** | Channel B Output 4 | Right Motor Pair Terminal 2 |
+| **15 (4A)** | Channel B Input 4 | Arduino **`D2`** |
+| **16 (VCC1)** | Logic Power | Arduino 5V |
+
+> ⚠️ **Important Wiring Rules:**
+> - **Common Ground:** Arduino GND, Motor Driver GND, Servo Power Supply GND, and ESP32-CAM GND **must all be joined together**.
+> - **Power Isolation:** Do **NOT** power the DC gearmotors or servos directly from the Arduino 5V pin. Use separate regulated power sources.
 
 ---
 
