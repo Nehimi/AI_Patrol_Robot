@@ -120,6 +120,19 @@ flowchart TD
 
 ---
 
+## 📚 Project Documentation Index
+
+Detailed documentation for each subsystem can be found in the [`docs/`](file:///D:/Sinotruk_Robot/docs/) directory:
+
+- 📋 [01_PROJECT_PLAN_OVERVIEW.md](file:///D:/Sinotruk_Robot/docs/01_PROJECT_PLAN_OVERVIEW.md) — Executive summary, objectives, scope, and project roadmap.
+- 🔌 [02_HARDWARE_WIRING_PLAN.md](file:///D:/Sinotruk_Robot/docs/02_HARDWARE_WIRING_PLAN.md) — Arduino Uno master pin table, L293D H-bridge, LCD, servos, & power schematics.
+- 🐍 [03_PYTHON_AI_SYSTEM_PLAN.md](file:///D:/Sinotruk_Robot/docs/03_PYTHON_AI_SYSTEM_PLAN.md) — Multi-threaded Python architecture, YOLOv8 vision, voice recognition, and watchdog.
+- ⚡ [04_ARDUINO_FIRMWARE_PLAN.md](file:///D:/Sinotruk_Robot/docs/04_ARDUINO_FIRMWARE_PLAN.md) — ASCII serial protocol commands, state machine, LCD display, & heartbeat timeout rules.
+- 🌐 [05_WEB_DASHBOARD_PLAN.md](file:///D:/Sinotruk_Robot/docs/05_WEB_DASHBOARD_PLAN.md) — Flask REST API specification and hold-to-drive Web UI pattern.
+- 🧪 [06_TESTING_SAFETY_PLAN.md](file:///D:/Sinotruk_Robot/docs/06_TESTING_SAFETY_PLAN.md) — Subsystem testing matrix, risk management, and electrical/mechanical safety controls.
+
+---
+
 ## 🚀 Quick Start & Installation
 
 ### 1. Prerequisites
