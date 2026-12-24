@@ -24,7 +24,7 @@ import speech_recognition as sr
 # ---------------------------------------------------------
 ESP32_CAM_URL = "http://192.168.1.50:81/stream"  # Update with your ESP32-CAM IP
 SERIAL_PORT = "COM3"                              # Update with your Arduino COM port
-BAUD_RATE = 115200
+BAUD_RATE = 9600
 HEARTBEAT_INTERVAL = 0.3                          # Send heartbeat every 300ms
 DEADMAN_TIMEOUT = 0.6                            # Stop if no drive cmd received within 600ms
 
