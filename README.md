@@ -161,8 +161,8 @@ Detailed documentation for each subsystem can be found in the [`docs/`](file:///
 ### 2. Python Host Software Setup
 ```bash
 # Clone the repository
-git clone https://github.com/Nehimi/Sinotruk_Robot.git
-cd Sinotruk_Robot/python_app
+git clone https://github.com/Nehimi/AI_Patrol_Robot.git
+cd AI_Patrol_Robot/python_app
 
 # Create virtual environment & install dependencies
 python -m venv venv

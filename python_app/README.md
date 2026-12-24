@@ -1,6 +1,6 @@
-# Smart Sinotruk AI Dump Truck Robot - Python Controller
+# Smart AI Patrol Robot - Python Controller
 
-This directory contains the Python software application for the **Smart Sinotruk AI Dump Truck Robot**.
+This directory contains the Python software application for the **Smart AI Patrol Robot**.
 
 ## Features
 - 🎥 **Live Camera & YOLO AI Object Detection:** Processes ESP32-CAM video stream and draws detection boxes.

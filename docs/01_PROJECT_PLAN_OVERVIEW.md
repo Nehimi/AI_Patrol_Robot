@@ -1,7 +1,7 @@
 # 📋 Project Plan & Overview
 
 ## 1. Executive Summary & Abstract
-The **Smart Sinotruk AI Dump Truck Robot** is a small four-wheel robotic dump truck modeled after a Sinotruk vehicle. The robot combines embedded microcontroller hardware (**Arduino Uno**), Wi-Fi video streaming (**ESP32-CAM**), computer vision object recognition (**OpenCV + YOLOv8**), voice recognition, and a syringe-and-tube hydraulic bucket mechanism, all monitored and controlled via a **Flask** web dashboard over local HTTP.
+The **Smart AI Patrol Robot** is a small four-wheel robotic vehicle. The robot combines embedded microcontroller hardware (**Arduino Uno**), Wi-Fi video streaming (**ESP32-CAM**), computer vision object recognition (**OpenCV + YOLOv8**), voice recognition, and an automated lift mechanism, all monitored and controlled via a **Flask** web dashboard over local HTTP.
 
 ---
 

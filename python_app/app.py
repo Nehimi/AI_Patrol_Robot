@@ -1,5 +1,5 @@
 """
-Smart Sinotruk AI Dump Truck Robot - Python Host Application
+Smart AI Patrol Robot - Python Host Application
 Features:
  - ESP32-CAM MJPEG Video Stream + Ultralytics YOLOv8 Object Detection
  - Voice Command Processing (SpeechRecognition + PyAudio)
@@ -13,6 +13,7 @@ import threading
 import json
 import logging
 from flask import Flask, render_template, Response, jsonify, request
+from flask_cors import CORS
 import cv2
 import serial
 import serial.tools.list_ports
@@ -49,6 +50,7 @@ ser = None
 
 # Initialize Flask App
 app = Flask(__name__)
+CORS(app)
 
 # Load YOLO Model (Nano version for fast performance)
 print("[INFO] Loading YOLOv8 model...")
@@ -326,7 +328,7 @@ def api_status():
 # ---------------------------------------------------------
 if __name__ == '__main__':
     print("==================================================")
-    print(" SMART SINOTRUK AI DUMP TRUCK ROBOT - PYTHON HOST")
+    print(" SMART AI PATROL ROBOT - PYTHON HOST")
     print("==================================================")
 
     # 1. Connect Serial to Arduino
