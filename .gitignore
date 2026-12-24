@@ -1,4 +1,4 @@
-# Python
+# Python & AI Models
 __pycache__/
 *.py[cod]
 *$py.class
@@ -8,6 +8,8 @@ env/
 venv/
 .venv/
 ENV/
+*.pt
+*.part
 
 # Node & Frontend
 node_modules/
