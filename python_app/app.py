@@ -296,18 +296,24 @@ def api_mode():
         return jsonify({"success": True, "mode": mode})
     return jsonify({"success": False, "error": "Invalid mode"}), 400
 
-@app.route('/api/bucket', methods=['POST'])
-def api_bucket():
+@app.route('/api/action', methods=['POST'])
+def api_action():
     data = request.get_json(silent=True) or {}
     action = data.get("action", "").upper()
 
-    if action == "UP":
-        send_serial_command("U")
-        return jsonify({"success": True, "action": "UP"})
-    elif action == "DOWN":
-        send_serial_command("D")
-        return jsonify({"success": True, "action": "DOWN"})
-    return jsonify({"success": False, "error": "Invalid bucket action"}), 400
+    if action == "SCAN":
+        send_serial_command("C")
+        return jsonify({"success": True, "action": "SCAN"})
+    elif action == "PATROL":
+        send_serial_command("P")
+        return jsonify({"success": True, "action": "PATROL"})
+    elif action == "CAM_LEFT":
+        send_serial_command("V")
+        return jsonify({"success": True, "action": "CAM_LEFT"})
+    elif action == "CAM_RIGHT":
+        send_serial_command("M")
+        return jsonify({"success": True, "action": "CAM_RIGHT"})
+    return jsonify({"success": False, "error": "Invalid action"}), 400
 
 @app.route('/api/stop', methods=['POST'])
 def api_stop():

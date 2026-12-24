@@ -79,8 +79,8 @@ export default function App() {
     sendCommand('/api/mode', { mode: newMode });
   };
 
-  const handleBucket = (action) => {
-    sendCommand('/api/bucket', { action });
+  const handleAction = (action) => {
+    sendCommand('/api/action', { action });
   };
 
   const handleEmergencyStop = () => {
@@ -370,21 +370,28 @@ export default function App() {
               </button>
             </div>
 
-            {/* Bucket Controls */}
-            <div className="pt-2 border-t border-slate-800 flex space-x-3">
+            {/* Patrol & Camera Actions */}
+            <div className="pt-2 border-t border-slate-800 grid grid-cols-3 gap-2">
               <button
-                onClick={() => handleBucket('UP')}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs border border-slate-700 transition flex items-center justify-center space-x-1.5"
+                onClick={() => handleAction('SCAN')}
+                className="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs border border-slate-700 transition flex items-center justify-center space-x-1"
+                title="Scan Surroundings (Left/Center/Right)"
               >
-                <ArrowUp className="w-4 h-4" />
-                <span>Bucket UP</span>
+                <span>Scan Area</span>
               </button>
               <button
-                onClick={() => handleBucket('DOWN')}
-                className="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs border border-slate-700 transition flex items-center justify-center space-x-1.5"
+                onClick={() => handleAction('CAM_LEFT')}
+                className="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs border border-slate-700 transition flex items-center justify-center space-x-1"
+                title="Camera Angle 45° Left"
               >
-                <ArrowDown className="w-4 h-4" />
-                <span>Bucket DOWN</span>
+                <span>Cam Left</span>
+              </button>
+              <button
+                onClick={() => handleAction('CAM_RIGHT')}
+                className="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-400 font-semibold text-xs border border-slate-700 transition flex items-center justify-center space-x-1"
+                title="Camera Angle 135° Right"
+              >
+                <span>Cam Right</span>
               </button>
             </div>
           </div>
