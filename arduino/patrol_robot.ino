@@ -1,3 +1,4 @@
+
 #include <Servo.h>
 #include <LiquidCrystal.h>
 
@@ -6,7 +7,7 @@
 // Arduino UNO + L293D + 4 DC MOTORS
 // ==========================================
 
-// LCD 16x2 (RS, E, D4, D5, D6, D7)
+// LCD 16x2
 LiquidCrystal lcd(A0, A1, A2, A3, 12, 13);
 
 // ULTRASONIC SENSOR
@@ -205,7 +206,8 @@ long getDistance() {
 void checkObstacle() {
   if (!movingForward) return;
 
-  if (millis() - lastObstacleCheck < obstacleCheckInterval) {
+  if (millis() - lastObstacleCheck <
+      obstacleCheckInterval) {
     return;
   }
 
@@ -243,7 +245,8 @@ void printDistance(long distance) {
 }
 
 // ==========================================
-// ENVIRONMENTAL SCANNING (SERVO 1 - D9)
+// ENVIRONMENTAL SCANNING
+// SERVO 1 - PIN D9
 // ==========================================
 
 void scanSurroundings() {
@@ -294,7 +297,8 @@ void scanSurroundings() {
 }
 
 // ==========================================
-// CAMERA POSITIONING (SERVO 2 - D3)
+// CAMERA POSITIONING
+// SERVO 2 - PIN D3
 // ==========================================
 
 void cameraPosition(int angle) {
@@ -414,48 +418,48 @@ void loop() {
 
       case 'F':
         patrolActive = false;
-        moveForward();
-        break;
+            moveForward();
+            break;
 
       case 'B':
         moveBackward();
-        break;
+            break;
 
       case 'L':
         turnLeft();
-        break;
+            break;
 
       case 'R':
         turnRight();
-        break;
+            break;
 
       case 'S':
         patrolActive = false;
-        stopMotors();
+            stopMotors();
 
-        showMessage("PATROL ROBOT", "STOPPED");
-        Serial.println("Robot stopped");
-        break;
+            showMessage("PATROL ROBOT", "STOPPED");
+            Serial.println("Robot stopped");
+            break;
 
       case 'C':
         scanSurroundings();
-        break;
+            break;
 
       case 'P':
         startPatrol();
-        break;
+            break;
 
       case 'V':
         cameraPosition(cameraLeft);
-        break;
+            break;
 
       case 'N':
         cameraPosition(cameraCenter);
-        break;
+            break;
 
       case 'M':
         cameraPosition(cameraRight);
-        break;
+            break;
 
       case '\n':
       case '\r':

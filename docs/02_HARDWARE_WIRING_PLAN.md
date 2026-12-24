@@ -48,7 +48,7 @@
 
 ### HC-SR04 Ultrasonic Distance Sensor
 - `VCC` -> 5V
-- `GND` -> Common Ground
+- `GND` -[06_TESTING_SAFETY_PLAN.md](06_TESTING_SAFETY_PLAN.md)> Common Ground
 - `TRIG` -> Arduino `D10`
 - `ECHO` -> Arduino `D11`
 
