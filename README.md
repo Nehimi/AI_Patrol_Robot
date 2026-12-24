@@ -96,7 +96,28 @@ flowchart TD
 
 ---
 
-### 2. Command Set Reference (Serial @ 9600 Baud)
+### 2. L293D H-Bridge IC Pin Map (Bare IC Configuration)
+
+| L293D IC Pin | Signal Label | Proposed Connection |
+| :---: | :--- | :--- |
+| **1 (1,2EN)** | Channel A Enable | Arduino **`D5`** (PWM) |
+| **2 (1A)** | Channel A Input 1 | Arduino **`D7`** |
+| **3 (1Y)** | Channel A Output 1 | Left Motor Pair Terminal 1 |
+| **4, 5** | Common Ground | Common GND |
+| **6 (2Y)** | Channel A Output 2 | Left Motor Pair Terminal 2 |
+| **7 (2A)** | Channel A Input 2 | Arduino **`D8`** |
+| **8 (VCC2)** | Motor Power | External Motor Positive Supply |
+| **9 (3,4EN)** | Channel B Enable | Arduino **`D6`** (PWM) |
+| **10 (3A)** | Channel B Input 3 | Arduino **`D4`** |
+| **11 (3Y)** | Channel B Output 3 | Right Motor Pair Terminal 1 |
+| **12, 13** | Common Ground | Common GND |
+| **14 (4Y)** | Channel B Output 4 | Right Motor Pair Terminal 2 |
+| **15 (4A)** | Channel B Input 4 | Arduino **`D2`** |
+| **16 (VCC1)** | Logic Power | Arduino 5V |
+
+---
+
+### 3. Command Set Reference (Serial @ 9600 Baud)
 
 | Character | Command Action | Description |
 | :---: | :--- | :--- |
@@ -110,6 +131,10 @@ flowchart TD
 | **`V`** | Camera Left | Servo 2 rotates camera angle to **45°** |
 | **`N`** | Camera Center | Servo 2 rotates camera angle to **90°** |
 | **`M`** | Camera Right | Servo 2 rotates camera angle to **135°** |
+
+> ⚠️ **Important Wiring Rules:**
+> - **Common Ground:** Arduino GND, Motor Driver GND, Servo Power Supply GND, and ESP32-CAM GND **must all be joined together**.
+> - **Power Isolation:** Do **NOT** power the DC gearmotors or servos directly from the Arduino 5V pin. Use separate regulated power sources.
 
 ---
 
